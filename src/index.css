@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ivory: #FAF6F0;
+  --color-linen: #F2EBE0;
+  --color-espresso: #1F1814;
+  --color-walnut: #342821;
+  --color-gold: #B68D40;
+  --color-champagne: #C9A45C;
+  --color-sage: #4D6B5B;
+  --color-terracotta: #B26B4D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF6F0;
+    color: #1F1814;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Editorial hairline divider */
+.hairline-gold {
+  border-color: rgba(182, 141, 64, 0.28);
+}
+
+.hairline-dark {
+  border-color: rgba(31, 24, 20, 0.12);
+}
+
+/* Subtle architectural card elevation */
+.editorial-shadow {
+  box-shadow: 0 20px 50px -20px rgba(31, 24, 20, 0.14);
+}
